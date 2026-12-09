@@ -1,0 +1,131 @@
+/* ==========================================================================
+   VARIABLES.CSS — Sistema de Diseño (Design Tokens)
+   ==========================================================================
+   PROYECTO: 6 Meses con Lesli — Sitio Web Personal Estático (GitHub Pages)
+   AUTOR:    Proyecto Personal & Portafolio de Alto Calibre
+   
+   NOTA TÉCNICA (¿Por qué usar Design Tokens / Custom Properties?):
+   Las variables CSS definidas en `:root` actúan como una "única fuente de
+   verdad" para colores, tipografías, radios, sombras y tiempos de transición.
+   Si en el futuro deseas cambiar el tono de rosa o la velocidad de las
+   animaciones, solo editas un valor aquí y todo el sitio se actualiza
+   automáticamente sin tocar cientos de líneas de código.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. PALETA DE COLORES "ATARDECER PASTEL"
+     Predominan el blanco cremoso y los rosas suaves; el verde salvia y el
+     café cocoa equilibran el diseño aportando frescura, calidez y contraste.
+     ------------------------------------------------------------------------ */
+
+  /* Blancos y fondos luminosos (Predominante) */
+  --color-white: #ffffff;
+  --color-cream: #fffbf9;         /* Blanco cálido tipo nube al atardecer */
+  --color-blush-bg: #fdf3f5;      /* Fondo secundario rosado ultra suave */
+  --color-sunset-peach: #fdece6;  /* Matiz durazno sutil para degradados */
+
+  /* Rosas pastel (Protagonista principal) */
+  --color-rose-100: #fde2e7;      /* Rosa pétalo muy claro */
+  --color-rose-200: #f9ccd5;      /* Rosa pastel suave */
+  --color-rose-300: #f4acb7;      /* Rosa atardecer medio */
+  --color-rose-400: #e58fa0;      /* Rosa palo principal (botones y acentos) */
+  --color-rose-500: #cf7286;      /* Rosa profundo para estados hover/focus */
+
+  /* Verdes salvia pastel (Acento botánico y armonía) */
+  --color-sage-100: #edf4ec;      /* Verde menta/hoja muy claro */
+  --color-sage-200: #d8e7d6;      /* Verde pastel suave para badges/tarjetas */
+  --color-sage-300: #a8c3a4;      /* Verde salvia medio */
+  --color-sage-500: #5c7c58;      /* Verde bosque suave (texto accesible) */
+
+  /* Cafés cocoa y latte pastel (Tipografía cálida y estructura) */
+  /* NOTA DE DISEÑO: Usar café oscuro en lugar de negro puro (#000) hace que
+     una paleta pastel se sienta orgánica, romántica y menos agresiva a la vista. */
+  --color-coffee-100: #f3eae6;    /* Beige arena claro */
+  --color-coffee-200: #e2d3cc;    /* Borde café pastel sutil */
+  --color-coffee-300: #bfa69b;    /* Café leche claro */
+  --color-coffee-400: #8c6f65;    /* Café latte (subtítulos y texto secundario) */
+  --color-coffee-500: #5c433b;    /* Café cocoa (texto principal de alto contraste) */
+  --color-coffee-600: #422e28;    /* Café espresso suave (títulos destacados) */
+
+  /* Azul pastel especial — Exclusivo para el corazón del mensaje eterno */
+  --color-heart-blue: #96cdef;
+  --color-heart-blue-soft: #d7eefc;
+  --color-heart-blue-deep: #6bb2df;
+
+  /* ------------------------------------------------------------------------
+     2. DEGRADADOS DE ATARDECER PASTEL
+     ------------------------------------------------------------------------ */
+  --gradient-sunset-page: linear-gradient(
+    145deg,
+    #fffbf9 0%,
+    #fde6eb 35%,
+    #fdefe8 68%,
+    #eef5ed 100%
+  );
+  --gradient-sunset-hero: linear-gradient(
+    135deg,
+    rgba(255, 251, 249, 0.92) 0%,
+    rgba(253, 226, 231, 0.78) 45%,
+    rgba(253, 236, 230, 0.72) 75%,
+    rgba(237, 244, 236, 0.85) 100%
+  );
+  --gradient-rose-btn: linear-gradient(135deg, #f2a2b1 0%, #e18497 100%);
+  --gradient-sage-btn: linear-gradient(135deg, #b8d1b4 0%, #8fb18b 100%);
+  --gradient-card-overlay: linear-gradient(
+    180deg,
+    rgba(66, 46, 40, 0.08) 0%,
+    rgba(66, 46, 40, 0.42) 40%,
+    rgba(66, 46, 40, 0.88) 100%
+  );
+
+  /* ------------------------------------------------------------------------
+     3. TIPOGRAFÍA (Cursiva elegante + Máxima legibilidad)
+     - --font-script: Cursiva cálida y sumamente clara para titulares románticos.
+     - --font-serif:  Serif editorial (con cursiva preciosa) para lectura cómoda.
+     - --font-ui:     Sans-serif suave y redondeada para números KPI y etiquetas.
+     ------------------------------------------------------------------------ */
+  --font-script: 'Dancing Script', 'Brush Script MT', cursive;
+  --font-serif: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica fluida con clamp() — se adapta sin saltos bruscos */
+  --text-xs: 0.8rem;
+  --text-sm: 0.925rem;
+  --text-base: 1.05rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.4rem, 2.2vw, 1.85rem);
+  --text-2xl: clamp(1.9rem, 3.5vw, 2.75rem);
+  --text-hero: clamp(2.45rem, 5.4vw, 4.35rem);
+
+  /* ------------------------------------------------------------------------
+     4. ESPACIADO, RADIOS Y SOMBRAS CÁLIDAS
+     ------------------------------------------------------------------------ */
+  --container-max: 1180px;
+  --nav-height: 76px;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Sombras teñidas con tono café-rosa para evitar sombras grises "sucias" */
+  --shadow-soft: 0 10px 30px rgba(140, 111, 101, 0.09);
+  --shadow-card: 0 14px 36px rgba(140, 111, 101, 0.12),
+                 0 2px 8px rgba(229, 143, 160, 0.08);
+  --shadow-hover: 0 22px 48px rgba(140, 111, 101, 0.18),
+                  0 6px 18px rgba(229, 143, 160, 0.18);
+  --shadow-float: 0 12px 32px rgba(92, 67, 59, 0.16),
+                  0 0 0 1px rgba(255, 255, 255, 0.7);
+
+  /* ------------------------------------------------------------------------
+     5. CURVAS DE ANIMACIÓN (Motion System)
+     cubic-bezier suave tipo "spring" elegante para microinteracciones fluidas.
+     ------------------------------------------------------------------------ */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 220ms var(--ease-smooth);
+  --transition-base: 420ms var(--ease-smooth);
+  --transition-slow: 680ms var(--ease-smooth);
+}

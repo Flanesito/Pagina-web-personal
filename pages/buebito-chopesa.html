@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========================================================================
+       PAGES/BUEBITO-CHOPESA.HTML — Regalo Interactivo Oculto + Mensaje Eterno
+       ========================================================================
+       ¿SE PUEDE HACER EN HTML PURO SIN SERVIDOR?
+       ¡SÍ! Y de forma súper elegante:
+       - Usamos HTML semántico + CSS (`filter: blur(26px)` + capa sellada) +
+         JavaScript (`js/buebito.js`) para controlar el cuestionario tierno.
+       - TODAS las respuestas son válidas (no hay respuestas incorrectas): el
+         objetivo es consentir y entretener a Lesli con mensajes bonitos hasta
+         desbloquear la imagen con el código de regalo.
+       - NOTA DE SEGURIDAD / HONESTIDAD TÉCNICA:
+         Como es una web estática en GitHub Pages (sin backend), el archivo de
+         imagen existe en `/img/`, así que el bloqueo es visual/lúdico (ideal
+         para una sorpresa romántica), no criptográfico.
+
+       ✏️ CÓMO PONER TU IMAGEN REAL DEL CÓDIGO DE REGALO:
+       1. Guarda tu imagen dentro de la carpeta `img/`, por ejemplo:
+          `img/regalo-codigo.png` (o `.jpg` / `.webp`).
+       2. Más abajo busca el comentario `✏️ IMAGEN DEL REGALO` y cambia el
+          atributo `src="../img/buebito-chopesa.svg"` por `src="../img/regalo-codigo.png"`.
+       ======================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buebito Chopesa — Un pequeño juego interactivo para desbloquear tu regalo especial." />
+  <title>Buebito Chopesa 🥚 · Sorpresa para Leli</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+
+<!-- La clase `has-floating-love` da espacio inferior al footer para que el mensaje flotante nunca tape texto -->
+<body data-page="buebito" class="has-floating-love">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- MENÚ SUPERIOR COMPARTIDO -->
+  <header class="site-header" id="site-header">
+    <nav class="container navbar" aria-label="Navegación principal">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-badge" aria-hidden="true">6M</span>
+        <span>Para Lesli</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="../index.html">Inicio</a></li>
+        <li><a class="nav-link" href="./recuerdos.html">Bellos Recuerdos</a></li>
+        <li><a class="nav-link" href="./agradecimiento.html">Agradecimiento</a></li>
+        <li><a class="nav-link nav-link--gift is-active" href="./buebito-chopesa.html" aria-current="page">🥚 Buebito Chopesa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" class="page-enter">
+    <section class="section" aria-labelledby="titulo-buebito">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">🎁 Sorpresa Final de 6 Meses</span>
+          <h1 id="titulo-buebito" class="section-title">Buebito Chopesa</h1>
+          <p class="section-subtitle">
+            Responde estas preguntitas súper fáciles (¡aquí todas tus respuestas son perfectas!)
+            para abrir tu huevito sorpresa y descubrir el regalo que te espera dentro.
+          </p>
+        </header>
+
+        <div class="buebito-layout">
+          <!-- ==================================================================
+               COLUMNA IZQUIERDA: FORMULARIO / CUESTIONARIO INTERACTIVO
+               Todo el flujo se renderiza y valida positivamente en js/buebito.js
+               ================================================================== -->
+          <section class="quiz-panel reveal" aria-labelledby="quiz-question-title">
+            <div class="quiz-progress-head">
+              <span id="quiz-step-label">Pregunta 1 de 5</span>
+              <span id="quiz-percent-label">0%</span>
+            </div>
+            <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+
+            <!-- Contenedor dinámico donde js/buebito.js inyecta la pregunta actual -->
+            <div id="quiz-stage"></div>
+
+            <!-- Reacción cariñosa tras cada respuesta -->
+            <div class="quiz-reaction" id="quiz-reaction" aria-live="polite"></div>
+
+            <!-- Botón para pasar a la siguiente pregunta / revelar regalo -->
+            <div class="quiz-nav-actions" id="quiz-nav-actions"></div>
+          </section>
+
+          <!-- ==================================================================
+               COLUMNA DERECHA: BÓVEDA DEL REGALO OCULTO ("BUEBITO CHOPESA")
+               ================================================================== -->
+          <aside class="gift-vault reveal reveal-delay-1" id="gift-vault" aria-live="polite">
+            <span class="gift-status-pill" id="gift-status-pill">🔒 Sorpresa Bloqueada</span>
+
+            <div class="gift-frame">
+              <!-- ==============================================================
+                   ✏️ IMAGEN DEL REGALO (CÓDIGO DE REGALO):
+                   Reemplaza `../img/buebito-chopesa.svg` por tu imagen real
+                   (ejemplo: `../img/codigo-regalo.png`). Mientras el quiz no
+                   termine, CSS la mantiene difuminada y cubierta por el huevito.
+                   ============================================================== -->
+              <img
+                class="gift-secret-img"
+                id="gift-secret-img"
+                src="../img/buebito-chopesa.svg"
+                alt="Regalo sorpresa Buebito Chopesa para Lesli"
+              />
+
+              <!-- Capa sellada con ilustración SVG de huevito sorpresa pastel -->
+              <div class="gift-lock-overlay" id="gift-lock-overlay">
+                <svg class="egg-illustration animate-float" id="egg-svg" viewBox="0 0 140 170" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="eggGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFFBF9" />
+                      <stop offset="52%" stop-color="#FDE2E7" />
+                      <stop offset="100%" stop-color="#F4ACB7" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Silueta del huevito -->
+                  <path d="M70 12 C34 12 16 68 16 106 C16 142 39 160 70 160 C101 160 124 142 124 106 C124 68 106 12 70 12 Z" fill="url(#eggGrad)" stroke="#E58FA0" stroke-width="3" />
+                  <!-- Cinta pastel verde salvia en zig-zag -->
+                  <path d="M20 92 L36 78 L52 92 L70 78 L88 92 L104 78 L120 92" fill="none" stroke="#A8C3A4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Puntitos decorativos -->
+                  <circle cx="48" cy="52" r="5" fill="#FFFFFF" opacity="0.85" />
+                  <circle cx="92" cy="56" r="6" fill="#D7EEFC" />
+                  <circle cx="70" cy="122" r="14" fill="#FFFFFF" opacity="0.72" />
+                  <!-- Corazoncito azul pastel en el centro del huevito -->
+                  <path d="M70 130 C63 124 58 119 62 115 C65 112 68 115 70 117 C72 115 75 112 78 115 C82 119 77 124 70 130 Z" fill="#96CDEF" />
+                </svg>
+                <h2 class="font-script" style="font-size: 1.8rem;">Tu Buebito Chopesa</h2>
+                <p style="font-style: italic; font-size: 0.94rem; color: var(--color-coffee-500); max-width: 280px;">
+                  Completa las preguntas de al lado para romper el cascarón y descubrir tu regalo.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mensaje que aparece al desbloquear el regalo -->
+            <div class="gift-unlocked-message" id="gift-unlocked-message">
+              <h2 class="font-script" style="font-size: 2.15rem; color: var(--color-rose-500); margin-bottom: 0.35rem;">
+                ¡Felicidades, Mi Amor! 🎉
+              </h2>
+              <!-- ✏️ EDITA AQUÍ TU MENSAJE DE AGRADECIMIENTO AL ABRIR EL REGALO -->
+              <p style="font-style: italic; color: var(--color-coffee-500);">
+                Gracias por estos 6 meses tan hermosos y por hacer mi vida muchísimo más feliz.
+                ¡Disfruta tu Buebito Chopesa! Toca la imagen si deseas verla en pantalla completa.
+              </p>
+              <div class="gift-unlocked-actions">
+                <button class="btn btn-primary" type="button" id="btn-zoom-gift">
+                  🔍 Ver Imagen en Grande
+                </button>
+                <button class="btn btn-secondary" type="button" id="btn-replay-quiz">
+                  ↺ Volver a Jugar
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox para ver el código de regalo grande y nítido -->
+  <div
+    class="lightbox"
+    id="gift-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gift-lightbox-title"
+    aria-hidden="true"
+  >
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="gift-lightbox-close" type="button" aria-label="Cerrar regalo ampliado">
+        ×
+      </button>
+      <img class="lightbox-img" id="gift-lightbox-img" src="../img/buebito-chopesa.svg" alt="Imagen completa del regalo Buebito Chopesa" />
+      <div class="lightbox-caption">
+        <h3 id="gift-lightbox-title">Tu Buebito Chopesa 🥚✨</h3>
+        <p>Hecho con todo mi cariño para ti, mi Leli hermosa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MENSAJE FLOTANTE INFERIOR SOLICITADO
+       Texto exacto + Corazón Azul Pastel en SVG vectorial para que se vea
+       idéntico y nítido en cualquier navegador o teléfono.
+       ======================================================================== -->
+  <div class="floating-love-banner" role="note" aria-label="Dedicatoria eterna para Leli">
+    <p class="floating-love-text">
+      Te amo con toda mi alma mi Leli hermosa, mi ángel, porque el alma es eterna
+    </p>
+    <svg
+      class="pastel-blue-heart animate-heartbeat"
+      viewBox="0 0 32 32"
+      role="img"
+      aria-label="Corazón azul pastel"
+    >
+      <defs>
+        <linearGradient id="pastelBlueHeartGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#BDE3FA" />
+          <stop offset="55%" stop-color="#96CDEF" />
+          <stop offset="100%" stop-color="#76B9E4" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M16 28.5 C15.2 28.5 3.5 20.6 3.5 11.4 C3.5 6.8 7 3.5 11.3 3.5 C13.7 3.5 15.3 4.8 16 6.1 C16.7 4.8 18.3 3.5 20.7 3.5 C25 3.5 28.5 6.8 28.5 11.4 C28.5 20.6 16.8 28.5 16 28.5 Z"
+        fill="url(#pastelBlueHeartGrad)"
+        stroke="#FFFFFF"
+        stroke-width="1.4"
+      />
+      <!-- Pequeño destello luminoso dentro del corazón -->
+      <path d="M9.6 9.2 C10.4 7.8 11.8 7.3 12.8 7.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">Gracias por todo, mi Leli</p>
+      <p class="footer-note">Buebito Chopesa · Nuestros 6 Meses</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/buebito.js" defer></script>
+</body>
+</html>

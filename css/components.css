@@ -1,0 +1,903 @@
+/* ==========================================================================
+   COMPONENTS.CSS — Componentes Reutilizables de la Interfaz (UI Kit)
+   ==========================================================================
+   ARQUITECTURA:
+   Cada bloque visual está diseñado como un componente independiente:
+   1. Barra de Navegación Superior (Navbar + Menú Móvil)
+   2. Botones Interactivos
+   3. Tarjetas KPI con Imagen y Métricas Románticas
+   4. Tarjetas de Acceso Directo (Index)
+   5. Tarjetas de "Bellos Recuerdos" (50% Imagen / 50% Texto -> 100% al Hover)
+   6. Modal Lightbox para ampliar imágenes
+   7. Pie de página (Footer) y Mensaje Flotante Eterno (Corazón Azul Pastel)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. MENÚ SUPERIOR FIJO (Glassmorphism Pastel)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(255, 251, 249, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(244, 172, 183, 0.28);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 251, 249, 0.94);
+  box-shadow: 0 8px 26px rgba(140, 111, 101, 0.1);
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-coffee-600);
+  transition: transform var(--transition-fast);
+}
+
+.nav-brand:hover {
+  transform: translateY(-1px);
+}
+
+.nav-brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gradient-rose-btn);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(229, 143, 160, 0.35);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-coffee-500);
+  transition: color var(--transition-fast),
+              background-color var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+/* Línea inferior animada que nace desde el centro al pasar el cursor */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--color-rose-400);
+  transform: translateX(-50%);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-coffee-600);
+  background: rgba(253, 226, 231, 0.6);
+  transform: translateY(-1px);
+}
+
+.nav-link:hover::after {
+  width: 52%;
+}
+
+/* Estado activo de la página actual */
+.nav-link.is-active {
+  color: var(--color-white);
+  background: var(--gradient-rose-btn);
+  box-shadow: 0 6px 16px rgba(229, 143, 160, 0.36);
+}
+
+.nav-link.is-active::after {
+  display: none;
+}
+
+/* Botón especial del menú para "Buebito Chopesa" */
+.nav-link--gift {
+  background: rgba(237, 244, 236, 0.9);
+  border: 1px solid var(--color-sage-200);
+  color: var(--color-sage-500);
+}
+
+.nav-link--gift:hover {
+  background: var(--color-sage-200);
+  color: var(--color-coffee-600);
+}
+
+.nav-link--gift.is-active {
+  background: var(--gradient-sage-btn);
+  border-color: transparent;
+  color: var(--color-white);
+  box-shadow: 0 6px 16px rgba(143, 177, 139, 0.38);
+}
+
+/* Botón hamburguesa para pantallas móviles */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-rose-200);
+  border-radius: 14px;
+  background: var(--color-white);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-toggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--color-coffee-500);
+  border-radius: 99px;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    background: rgba(255, 251, 249, 0.97);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--color-rose-200);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  }
+
+  .nav-links.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   2. BOTONES REUTILIZABLES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast),
+              box-shadow var(--transition-fast),
+              background var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--gradient-rose-btn);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px rgba(229, 143, 160, 0.34);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 30px rgba(229, 143, 160, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-coffee-600);
+  border-color: var(--color-rose-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-secondary:hover {
+  background: var(--color-rose-100);
+  border-color: var(--color-rose-300);
+}
+
+.btn-sage {
+  background: var(--gradient-sage-btn);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px rgba(143, 177, 139, 0.35);
+}
+
+.btn-sage:hover {
+  box-shadow: 0 14px 30px rgba(143, 177, 139, 0.46);
+}
+
+/* ==========================================================================
+   3. TARJETAS KPI CON IMAGEN (Indicadores Románticos Animados)
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.5rem;
+}
+
+.kpi-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(244, 172, 183, 0.35);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base),
+              box-shadow var(--transition-base),
+              border-color var(--transition-base);
+}
+
+.kpi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-rose-300);
+}
+
+.kpi-media {
+  position: relative;
+  height: 128px;
+  overflow: hidden;
+  background: var(--color-rose-100);
+}
+
+.kpi-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.kpi-card:hover .kpi-media img {
+  transform: scale(1.09);
+}
+
+.kpi-chip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-coffee-500);
+  backdrop-filter: blur(6px);
+}
+
+.kpi-body {
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kpi-value {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  line-height: 1.05;
+  color: var(--color-rose-500);
+}
+
+.kpi-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-coffee-600);
+}
+
+.kpi-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-coffee-400);
+}
+
+/* ==========================================================================
+   4. TARJETAS DE ACCESO DIRECTO ANIMADAS (Index -> Secciones)
+   ========================================================================== */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+
+.shortcut-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 330px;
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(244, 172, 183, 0.35);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--transition-base),
+              box-shadow var(--transition-base),
+              border-color var(--transition-base);
+}
+
+/* Destello decorativo en esquina que crece al pasar el cursor */
+.shortcut-card::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-rose-100), transparent 70%);
+  transition: transform var(--transition-slow);
+  pointer-events: none;
+}
+
+.shortcut-card--sage::before {
+  background: radial-gradient(circle, var(--color-sage-200), transparent 70%);
+}
+
+.shortcut-card--coffee::before {
+  background: radial-gradient(circle, var(--color-coffee-100), transparent 70%);
+}
+
+.shortcut-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-rose-300);
+}
+
+.shortcut-card:hover::before {
+  transform: scale(1.65);
+}
+
+.shortcut-thumb {
+  width: 100%;
+  height: 148px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(226, 211, 204, 0.55);
+}
+
+.shortcut-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.shortcut-card:hover .shortcut-thumb img {
+  transform: scale(1.08);
+}
+
+.shortcut-tag {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-rose-500);
+  margin-bottom: 0.35rem;
+}
+
+.shortcut-card--sage .shortcut-tag {
+  color: var(--color-sage-500);
+}
+
+.shortcut-title {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--color-coffee-600);
+  margin-bottom: 0.55rem;
+}
+
+.shortcut-desc {
+  font-size: 0.96rem;
+  font-style: italic;
+  color: var(--color-coffee-400);
+  margin-bottom: 1.35rem;
+}
+
+.shortcut-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-coffee-600);
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.shortcut-card:hover .shortcut-cta {
+  gap: 0.85rem;
+  color: var(--color-rose-500);
+}
+
+/* ==========================================================================
+   5. TARJETAS DE "BELLOS RECUERDOS" (Efecto 50/50 -> 100% Imagen + Texto Extra)
+   ==========================================================================
+   CÓMO FUNCIONA ESTA INTERACCIÓN:
+   - En reposo:
+     * `.memory-media` ocupa exactamente el 50% superior de la tarjeta.
+     * `.memory-summary` ocupa el 50% inferior con fecha, título y resumen.
+     * `.memory-extra-overlay` está oculto debajo del viewport de la tarjeta.
+   - Al pasar el cursor (`:hover`) o tocar en móvil (`.is-revealed`):
+     * `.memory-media` se expande suavemente hasta el 100% de la altura total
+       de la tarjeta, mostrando la foto completa con un zoom sutil.
+     * `.memory-extra-overlay` emerge con un degradado cálido café-rosa y
+       revela el texto extra sentimental de lo que sentiste en ese recuerdo.
+   ========================================================================== */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 2rem;
+}
+
+.memory-card {
+  position: relative;
+  height: 455px;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  border: 1px solid rgba(244, 172, 183, 0.35);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.memory-card:hover,
+.memory-card:focus-within,
+.memory-card.is-revealed {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Mitad superior: contenedor de imagen que se expande al 100% en hover */
+.memory-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--color-rose-100);
+  transition: height 580ms var(--ease-smooth);
+}
+
+.memory-card:hover .memory-media,
+.memory-card.is-revealed .memory-media {
+  height: 100%;
+}
+
+.memory-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 720ms var(--ease-smooth), filter 500ms var(--ease-smooth);
+}
+
+.memory-card:hover .memory-media img,
+.memory-card.is-revealed .memory-media img {
+  transform: scale(1.06);
+}
+
+/* Etiqueta flotante de mes/categoría sobre la imagen */
+.memory-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 251, 249, 0.92);
+  color: var(--color-coffee-600);
+  border: 1px solid rgba(244, 172, 183, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* Botón discreto para ampliar la foto en Lightbox */
+.memory-zoom-btn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(66, 46, 40, 0.45);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+  backdrop-filter: blur(6px);
+}
+
+.memory-card:hover .memory-zoom-btn,
+.memory-card.is-revealed .memory-zoom-btn,
+.memory-zoom-btn:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.memory-zoom-btn:hover {
+  background: var(--color-rose-500);
+}
+
+/* Mitad inferior en reposo: texto breve del recuerdo */
+.memory-summary {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  z-index: 1;
+  padding: 1.35rem 1.5rem 1.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 320ms ease;
+}
+
+.memory-card:hover .memory-summary,
+.memory-card.is-revealed .memory-summary {
+  opacity: 0.15;
+}
+
+.memory-date {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-sage-500);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.memory-title {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: var(--color-coffee-600);
+  margin: 0.25rem 0 0.4rem;
+}
+
+.memory-short-text {
+  font-size: 0.94rem;
+  font-style: italic;
+  color: var(--color-coffee-400);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.memory-hover-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-rose-500);
+  margin-top: 0.5rem;
+}
+
+/* Capa emergente sobre la imagen completa: texto extra sentimental */
+.memory-extra-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1.65rem;
+  background: var(--gradient-card-overlay);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-smooth) 120ms,
+              transform 480ms var(--ease-smooth) 120ms;
+}
+
+.memory-card:hover .memory-extra-overlay,
+.memory-card.is-revealed .memory-extra-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.memory-extra-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-rose-100);
+  background: rgba(229, 143, 160, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+}
+
+.memory-extra-title {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--color-white);
+  text-shadow: 0 2px 10px rgba(66, 46, 40, 0.45);
+}
+
+.memory-extra-feeling {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 251, 249, 0.96);
+  text-shadow: 0 1px 6px rgba(66, 46, 40, 0.5);
+  max-height: 165px;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+/* ==========================================================================
+   6. MODAL LIGHTBOX (Vista ampliada de fotos y del regalo)
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(66, 46, 40, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: min(92vw, 780px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-cream);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-rose-200);
+  box-shadow: 0 26px 64px rgba(42, 26, 20, 0.35);
+  transform: scale(0.94);
+  transition: transform var(--transition-base);
+}
+
+.lightbox.is-open .lightbox-dialog {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-coffee-600);
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  background: var(--color-rose-200);
+  transform: rotate(90deg);
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  background: var(--color-blush-bg);
+}
+
+.lightbox-caption {
+  padding: 1.5rem 1.8rem 1.8rem;
+}
+
+.lightbox-caption h3 {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 2.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.lightbox-caption p {
+  font-style: italic;
+  color: var(--color-coffee-500);
+}
+
+/* ==========================================================================
+   7. FOOTER Y MENSAJE FLOTANTE ETERNO (Corazón Azul Pastel)
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  padding: 2.4rem 0 2.8rem;
+  text-align: center;
+  border-top: 1px solid rgba(244, 172, 183, 0.3);
+  background: rgba(255, 251, 249, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+/* Espacio extra en páginas que llevan el mensaje flotante fijo inferior */
+body.has-floating-love .site-footer {
+  padding-bottom: 6.4rem;
+}
+
+.footer-title {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--color-coffee-600);
+  margin-bottom: 0.25rem;
+}
+
+.footer-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-coffee-400);
+}
+
+/* Mensaje flotante abajo para Leli con corazón azul pastel */
+.floating-love-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1.15rem;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(94vw, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 251, 249, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(150, 205, 239, 0.7);
+  box-shadow: 0 12px 34px rgba(92, 67, 59, 0.16),
+              0 0 22px rgba(150, 205, 239, 0.28);
+  text-align: center;
+  animation: pageFadeIn 1s var(--ease-smooth) 0.35s both;
+}
+
+.floating-love-text {
+  font-family: var(--font-script);
+  font-size: clamp(1.18rem, 2.2vw, 1.52rem);
+  font-weight: 700;
+  color: var(--color-coffee-600);
+  line-height: 1.28;
+}
+
+.pastel-blue-heart {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 3px 8px rgba(107, 178, 223, 0.45));
+}
+
+@media (max-width: 600px) {
+  .floating-love-banner {
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    bottom: 0.75rem;
+  }
+}

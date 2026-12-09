@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder Recuerdo 1">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE2E7"/>
+      <stop offset="52%" stop-color="#FDECE6"/>
+      <stop offset="100%" stop-color="#EDF4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)"/>
+  <circle cx="620" cy="140" r="110" fill="#F9CCD5" opacity="0.55"/>
+  <circle cx="170" cy="460" r="140" fill="#D8E7D6" opacity="0.55"/>
+  <path d="M0 440 Q220 360 440 420 T800 390 L800 600 L0 600 Z" fill="#F4ACB7" opacity="0.32"/>
+  <path d="M0 490 Q260 430 520 480 T800 450 L800 600 L0 600 Z" fill="#E2D3CC" opacity="0.35"/>
+  <g transform="translate(400 250)">
+    <path d="M0 36 C-54 -4 -84 -42 -50 -74 C-24 -98 0 -70 0 -54 C0 -70 24 -98 50 -74 C84 -42 54 -4 0 36 Z" fill="#E58FA0" opacity="0.88"/>
+  </g>
+  <text x="400" y="360" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#5C433B">Recuerdo 01 · Mes 1</text>
+  <text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#8C6F65">Reemplaza esta imagen en img/recuerdo-1.jpg</text>
+</svg>

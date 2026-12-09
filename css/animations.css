@@ -1,0 +1,241 @@
+/* ==========================================================================
+   ANIMATIONS.CSS — Coreografía de Transiciones, Entradas y Microinteracciones
+   ==========================================================================
+   NOTA TÉCNICA (Rendimiento GPU):
+   Todas las animaciones priorizan `transform` y `opacity`. Estas propiedades
+   se ejecutan en el compositor de la GPU sin provocar "reflow" ni "repaint"
+   costosos, logrando 60fps fluidos incluso en teléfonos móviles.
+   ========================================================================== */
+
+/* 1. Transición suave al entrar a cada página */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 0.75s var(--ease-smooth) both;
+}
+
+/* Estado al salir hacia otra página (activado desde js/main.js) */
+body.is-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+/* 2. Aparición progresiva al hacer scroll (controlada por IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Retardos escalonados (stagger) para grupos de tarjetas */
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* 3. Animación protagonista del título del Index */
+@keyframes heroWordIn {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-animated-line {
+  display: inline-block;
+  animation: heroWordIn 0.9s var(--ease-smooth) both;
+}
+
+.hero-animated-line:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.hero-animated-line:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+/* Brillo sutil tipo atardecer recorriendo el texto destacado */
+@keyframes sunsetShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-sunset-shimmer {
+  background: linear-gradient(
+    115deg,
+    #5c433b 0%,
+    #c7687c 28%,
+    #e58fa0 50%,
+    #7f9d7b 74%,
+    #5c433b 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sunsetShimmer 8s ease-in-out infinite;
+}
+
+/* 4. Flotación delicada para elementos decorativos y el huevito sorpresa */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+/* 5. Latido tierno para el corazón azul pastel del mensaje eterno */
+@keyframes heartBeatPastel {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.22);
+  }
+  34% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+  68% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartBeatPastel 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 6. Vibración de emoción del "Buebito Chopesa" justo antes de abrirse */
+@keyframes eggWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.06); }
+  40% { transform: rotate(10deg) scale(1.09); }
+  60% { transform: rotate(-8deg) scale(1.07); }
+  80% { transform: rotate(7deg) scale(1.04); }
+}
+
+.animate-egg-wiggle {
+  animation: eggWiggle 0.7s ease-in-out 2;
+}
+
+/* 7. Destello de revelación del regalo */
+@keyframes giftRevealPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(16px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-gift-reveal {
+  animation: giftRevealPop 0.85s var(--ease-bounce) both;
+}
+
+/* 8. Partículas flotantes de ambiente (pétalos/chispas de atardecer) */
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(108vh) translateX(48px) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 65% 35% 60% 40% / 55% 45% 55% 45%;
+  animation-name: petalDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* 9. Confeti pastel cuando se desbloquea el Buebito Chopesa */
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  z-index: 1500;
+  pointer-events: none;
+  animation: confettiBurst 1.35s var(--ease-smooth) forwards;
+}
+
+/* 10. Respeto a accesibilidad: usuarios que prefieren reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

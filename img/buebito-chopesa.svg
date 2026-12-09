@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Placeholder Regalo Buebito Chopesa">
+  <defs>
+    <linearGradient id="giftBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBF9"/>
+      <stop offset="45%" stop-color="#FDE2E7"/>
+      <stop offset="100%" stop-color="#EDF4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="560" rx="28" fill="url(#giftBg)"/>
+  <rect x="28" y="28" width="844" height="504" rx="22" fill="none" stroke="#E58FA0" stroke-width="3" stroke-dasharray="10 8"/>
+  <circle cx="150" cy="120" r="56" fill="#D7EEFC" opacity="0.7"/>
+  <circle cx="750" cy="435" r="70" fill="#D8E7D6" opacity="0.7"/>
+  <text x="450" y="138" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="4" fill="#5C7C58">REGALO DESBLOQUEADO · BUEBITO CHOPESA</text>
+  <text x="450" y="218" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="52" fill="#5C433B">¡Sorpresa para mi Leli!</text>
+  <rect x="195" y="262" width="510" height="108" rx="18" fill="#FFFFFF" stroke="#F4ACB7" stroke-width="2.5"/>
+  <text x="450" y="310" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#8C6F65">AQUÍ APARECERÁ TU IMAGEN CON EL CÓDIGO DE REGALO</text>
+  <text x="450" y="346" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#CF7286">TU-CODIGO-REAL-AQUI</text>
+  <text x="450" y="438" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="23" fill="#8C6F65">Reemplaza img/buebito-chopesa.svg por tu imagen real en pages/buebito-chopesa.html</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder Recuerdo 5">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDECE6"/>
+      <stop offset="50%" stop-color="#FDE2E7"/>
+      <stop offset="100%" stop-color="#EDF4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg5)"/>
+  <circle cx="620" cy="450" r="145" fill="#F9CCD5" opacity="0.45"/>
+  <circle cx="170" cy="180" r="120" fill="#F3EAE6" opacity="0.75"/>
+  <g transform="translate(400 225)">
+    <polygon points="0,-64 18,-18 66,-18 28,12 42,58 0,30 -42,58 -28,12 -66,-18 -18,-18" fill="#E58FA0" opacity="0.8"/>
+    <circle cx="-90" cy="-30" r="8" fill="#A8C3A4"/>
+    <circle cx="95" cy="-22" r="10" fill="#96CDEF"/>
+    <circle cx="82" cy="48" r="7" fill="#E58FA0"/>
+  </g>
+  <text x="400" y="365" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#5C433B">Recuerdo 05 · Mes 5</text>
+  <text x="400" y="410" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#8C6F65">Reemplaza esta imagen en img/recuerdo-5.jpg</text>
+</svg>

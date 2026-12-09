@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder Recuerdo 4">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDF4EC"/>
+      <stop offset="55%" stop-color="#FFFBF9"/>
+      <stop offset="100%" stop-color="#FDE2E7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)"/>
+  <circle cx="150" cy="140" r="95" fill="#D8E7D6" opacity="0.65"/>
+  <circle cx="660" cy="180" r="115" fill="#F9CCD5" opacity="0.5"/>
+  <g transform="translate(400 230)">
+    <circle cx="0" cy="-36" r="24" fill="#F4ACB7" opacity="0.85"/>
+    <circle cx="34" cy="-10" r="24" fill="#F9CCD5" opacity="0.9"/>
+    <circle cx="22" cy="28" r="24" fill="#F4ACB7" opacity="0.85"/>
+    <circle cx="-22" cy="28" r="24" fill="#F9CCD5" opacity="0.9"/>
+    <circle cx="-34" cy="-10" r="24" fill="#F4ACB7" opacity="0.85"/>
+    <circle cx="0" cy="0" r="18" fill="#FFFBF9"/>
+    <path d="M0 44 L0 95" stroke="#A8C3A4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 74 Q26 62 34 80 Q14 90 0 74 Z" fill="#A8C3A4"/>
+  </g>
+  <text x="400" y="385" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#5C433B">Recuerdo 04 · Mes 4</text>
+  <text x="400" y="430" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#8C6F65">Reemplaza esta imagen en img/recuerdo-4.jpg</text>
+</svg>

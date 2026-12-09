@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========================================================================
+       INDEX.HTML — Portada Principal ("6 Meses con Lesli")
+       ========================================================================
+       ARQUITECTURA DEL PROYECTO (Sin inicio de sesión / 100% GitHub Pages):
+       ├── index.html                   -> Portada actual (Hero + KPIs + Accesos)
+       ├── pages/
+       │   ├── recuerdos.html           -> Galería "Bellos Recuerdos" (50/50 -> 100%)
+       │   ├── agradecimiento.html      -> Carta de 6 meses + Ideas editables
+       │   └── buebito-chopesa.html     -> Quiz romántico + Regalo oculto
+       ├── css/                         -> Estilos modulares (tokens, base, UI)
+       ├── js/                          -> Lógica modular y catálogo de recuerdos
+       └── img/                         -> Carpeta de fotos e imagen del regalo
+
+       NOTA IMPORTANTE PARA GITHUB PAGES:
+       Todas las rutas son RELATIVAS (por ejemplo: "./css/variables.css" o
+       "pages/recuerdos.html") y en minúsculas. GitHub Pages corre en Linux,
+       donde "Imagen.jpg" y "imagen.jpg" son archivos distintos. ¡Respeta
+       siempre mayúsculas y minúsculas exactas!
+       ======================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un espacio especial dedicado a Lesli celebrando nuestros 6 meses juntos." />
+  <title>6 Meses con Lesli · Inicio</title>
+
+  <!-- Tipografías Google Fonts:
+       - Dancing Script: cursiva romántica, elegante y MUY fácil de leer.
+       - Cormorant Garamond & Lora: serif editorial con cursiva delicada.
+       - Quicksand: fuente limpia para badges y etiquetas KPI. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo modulares (el orden importa: variables -> base -> anim -> UI -> pages) -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+
+<body data-page="inicio">
+  <!-- Enlace de accesibilidad para navegar directo al contenido usando teclado -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Capa ambiental donde js/main.js genera pétalos suaves estilo atardecer -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       MENÚ SUPERIOR DE NAVEGACIÓN (Compartido en todas las páginas)
+       NOTA TÉCNICA: `aria-current="page"` y `.is-active` señalan la vista actual.
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <nav class="container navbar" aria-label="Navegación principal">
+      <a class="nav-brand" href="./index.html" aria-label="Inicio — 6 Meses con Lesli">
+        <span class="nav-brand-badge" aria-hidden="true">6M</span>
+        <span>Para Lesli</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li>
+          <a class="nav-link is-active" href="./index.html" aria-current="page">Inicio</a>
+        </li>
+        <li>
+          <a class="nav-link" href="./pages/recuerdos.html">Bellos Recuerdos</a>
+        </li>
+        <li>
+          <a class="nav-link" href="./pages/agradecimiento.html">Agradecimiento</a>
+        </li>
+        <li>
+          <a class="nav-link nav-link--gift" href="./pages/buebito-chopesa.html">🥚 Buebito Chopesa</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" class="page-enter">
+    <!-- ======================================================================
+         SECCIÓN 1: HERO PRINCIPAL ANIMADO
+         Título protagonista con aparición escalonada + brillo suave atardecer.
+         ====================================================================== -->
+    <section class="hero-sunset" aria-labelledby="titulo-principal">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-pill">
+            <span aria-hidden="true">🌸</span>
+            <span>Celebrando Nuestros 6 Meses · Para Lesli</span>
+            <span aria-hidden="true">🌿</span>
+          </div>
+
+          <!-- TÍTULO PRINCIPAL SOLICITADO: Grande, cursivo elegante y animado -->
+          <h1 id="titulo-principal" class="hero-main-title text-sunset-shimmer">
+            <span class="hero-animated-line">Mi Amor Por Ti es Tan Grande</span>
+            <br />
+            <span class="hero-animated-line">Que No Cabe En Una Página Web</span>
+          </h1>
+
+          <!-- ================================================================
+               ✏️ EDITA AQUÍ TU TEXTO PERSONAL DE BIENVENIDA PARA LESLI
+               Reemplaza el texto dentro de <p> por tus propias palabras.
+               Cuando lo edites, puedes borrar la etiqueta <span class="editable-hint">.
+               ================================================================ -->
+          <div class="hero-personal-note reveal">
+            <span class="editable-hint">✏️ Espacio para tus palabras</span>
+            <p>
+              [Aquí escribe tu mensaje de bienvenida para Lesli: por ejemplo, por qué creaste
+              esta página para sus 6 meses y qué deseas que sienta al recorrer cada rincón.]
+            </p>
+          </div>
+
+          <div class="hero-actions reveal reveal-delay-1">
+            <a class="btn btn-primary" href="./pages/recuerdos.html">
+              Explorar Bellos Recuerdos <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" href="./pages/agradecimiento.html">
+              Leer Agradecimiento
+            </a>
+            <a class="btn btn-sage" href="./pages/buebito-chopesa.html">
+              Abrir Buebito Chopesa 🥚
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 2: TARJETAS KPI CON IMÁGENES (Indicadores de Nuestros 6 Meses)
+         NOTA TÉCNICA:
+         Los atributos `data-count-target` y `data-count-suffix` son leídos por
+         js/main.js para animar el conteo progresivo cuando las tarjetas entran
+         en pantalla (IntersectionObserver).
+         ✏️ PARA CAMBIAR FOTOS: Sustituye los archivos en `img/` o cambia `src`.
+         ====================================================================== -->
+    <section class="section" aria-labelledby="titulo-kpis">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">✨ Pequeños Grandes Números</span>
+          <h2 id="titulo-kpis" class="section-title">Nuestra Historia en Detalles</h2>
+          <p class="section-subtitle">
+            Cada foto y cada número representa un pedacito de felicidad a tu lado.
+          </p>
+        </header>
+
+        <div class="kpi-grid">
+          <!-- KPI 1 -->
+          <article class="kpi-card reveal">
+            <div class="kpi-media">
+              <!-- ✏️ Reemplaza src="./img/recuerdo-1.svg" por tu foto real, ej. "./img/kpi-meses.jpg" -->
+              <img src="./img/recuerdo-1.svg" alt="Foto especial de nuestros 6 meses juntos" loading="lazy" />
+              <span class="kpi-chip">Aniversario</span>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value" data-count-target="6" data-count-suffix=" Meses">6 Meses</div>
+              <h3 class="kpi-label">De Pura Magia Contigo</h3>
+              <!-- ✏️ Edita esta frase corta a tu gusto -->
+              <p class="kpi-note">[Escribe aquí una mini frase tuya sobre estos 6 meses.]</p>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article class="kpi-card reveal reveal-delay-1">
+            <div class="kpi-media">
+              <img src="./img/recuerdo-2.svg" alt="Foto de nuestros días compartidos" loading="lazy" />
+              <span class="kpi-chip">Tiempo Juntos</span>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value" data-count-target="180" data-count-suffix="+ Días">180+ Días</div>
+              <h3 class="kpi-label">Sonriendo a Tu Lado</h3>
+              <!-- ✏️ Edita esta frase corta a tu gusto -->
+              <p class="kpi-note">[Escribe aquí un detalle de lo que más disfrutas día a día.]</p>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article class="kpi-card reveal reveal-delay-2">
+            <div class="kpi-media">
+              <img src="./img/recuerdo-3.svg" alt="Foto de un momento inolvidable" loading="lazy" />
+              <span class="kpi-chip">Recuerdos</span>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value" data-count-target="100" data-count-suffix="%">100%</div>
+              <h3 class="kpi-label">Mi Corazón Es Tuyo</h3>
+              <!-- ✏️ Edita esta frase corta a tu gusto -->
+              <p class="kpi-note">[Escribe aquí algo lindo que solo tú le dirías a Lesli.]</p>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article class="kpi-card reveal reveal-delay-3">
+            <div class="kpi-media">
+              <img src="./img/recuerdo-4.svg" alt="Foto representando amor infinito" loading="lazy" />
+              <span class="kpi-chip">Eternidad</span>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value">∞</div>
+              <h3 class="kpi-label">Razones Para Amarte</h3>
+              <!-- ✏️ Edita esta frase corta a tu gusto -->
+              <p class="kpi-note">[Escribe aquí una promesa o pensamiento para el futuro.]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-floral" aria-hidden="true">✦ ❀ ✦</div>
+
+    <!-- ======================================================================
+         SECCIÓN 3: ACCESOS DIRECTOS ANIMADOS A CADA APARTADO DEL SITIO
+         Cada tarjeta lleva directamente a una subpágina dentro de `/pages`.
+         ====================================================================== -->
+    <section class="section" aria-labelledby="titulo-accesos">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">🌿 Recorre Nuestro Rinconcito</span>
+          <h2 id="titulo-accesos" class="section-title">Accesos Directos Especiales</h2>
+          <p class="section-subtitle">
+            Elige por dónde empezar; cada sección fue hecha con muchísimo cariño pensando en ti.
+          </p>
+        </header>
+
+        <div class="shortcuts-grid">
+          <!-- Acceso Directo 1: Bellos Recuerdos -->
+          <a class="shortcut-card reveal" href="./pages/recuerdos.html">
+            <div>
+              <div class="shortcut-thumb">
+                <!-- ✏️ Puedes cambiar la miniatura por una de tus fotos favoritas en img/ -->
+                <img src="./img/recuerdo-5.svg" alt="Vista previa de Bellos Recuerdos" loading="lazy" />
+              </div>
+              <span class="shortcut-tag">Galería Interactiva</span>
+              <h3 class="shortcut-title">Bellos Recuerdos</h3>
+              <!-- ✏️ Edita esta descripción con tus propias palabras -->
+              <p class="shortcut-desc">
+                Nuestras fotos favoritas en tarjetas especiales: pasa el cursor sobre cada una
+                para descubrir la imagen completa y lo que sentí en ese instante.
+              </p>
+            </div>
+            <span class="shortcut-cta">Ir a Bellos Recuerdos <span aria-hidden="true">→</span></span>
+          </a>
+
+          <!-- Acceso Directo 2: Agradecimiento -->
+          <a class="shortcut-card shortcut-card--coffee reveal reveal-delay-1" href="./pages/agradecimiento.html">
+            <div>
+              <div class="shortcut-thumb">
+                <img src="./img/recuerdo-6.svg" alt="Vista previa de Agradecimiento por 6 meses" loading="lazy" />
+              </div>
+              <span class="shortcut-tag">Carta de 6 Meses</span>
+              <h3 class="shortcut-title">Agradecimiento</h3>
+              <!-- ✏️ Edita esta descripción con tus propias palabras -->
+              <p class="shortcut-desc">
+                Un espacio sincero para agradecerte por estos seis meses maravillosos, por tu
+                ternura y por todo lo que construimos juntos.
+              </p>
+            </div>
+            <span class="shortcut-cta">Leer Carta de 6 Meses <span aria-hidden="true">→</span></span>
+          </a>
+
+          <!-- Acceso Directo 3: Buebito Chopesa -->
+          <a class="shortcut-card shortcut-card--sage reveal reveal-delay-2" href="./pages/buebito-chopesa.html">
+            <div>
+              <div class="shortcut-thumb">
+                <img src="./img/buebito-chopesa.svg" alt="Vista previa de la sorpresa Buebito Chopesa" loading="lazy" />
+              </div>
+              <span class="shortcut-tag">Sorpresa Interactiva</span>
+              <h3 class="shortcut-title">Buebito Chopesa</h3>
+              <!-- ✏️ Edita esta descripción con tus propias palabras -->
+              <p class="shortcut-desc">
+                Un pequeño juego súper tierno creado solo para ti. Responde unas preguntas
+                sencillas y desbloquea el regalo secreto que te espera dentro.
+              </p>
+            </div>
+            <span class="shortcut-cta">Descubrir Sorpresa 🥚 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página sobrio y consistente -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">Hecho con todo mi cariño para Lesli</p>
+      <p class="footer-note">Nuestros 6 Meses · Un atardecer pastel guardado para siempre</p>
+    </div>
+  </footer>
+
+  <!-- Script global (menú móvil, scroll reveal, contador KPI, partículas y transiciones) -->
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
