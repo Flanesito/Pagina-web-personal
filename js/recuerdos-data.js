@@ -30,14 +30,14 @@ window.RECUERDOS_DATA = [
     id: 1,
     categoria: 'Meses 1-2',
     etiqueta: 'Mes 1',
-    fecha: 'Mes 1 · [Escribe la fecha aquí]',
-    titulo: '[Título de nuestro primer recuerdo]',
-    imagen: '../img/recuerdo-1.svg',
+    fecha: 'Mes 1 · [24 de Junio]',
+    titulo: '[La primera vez que te vi y me enamoré]',
+    imagen: '../img/lesli-1.jpeg',
     alt: 'Recuerdo 1 con Lesli',
     textoCorto:
-      '[Aquí escribe una descripción cortita de este momento. Se verá en la mitad inferior de la tarjeta.]',
+      '[En el momento que te vi, me di cuenta de que tú eras una mujer muy linda y llena de amor.]',
     textoSentimiento:
-      '[Aquí escribe tus palabras extra sobre lo que SENTISTE en este momento con Lesli: nervios bonitos, alegría, paz... Este mensaje aparece cuando pasa el cursor y la foto se muestra completa.]'
+      '[Para ser honesto contigo, en el preciso momento que vi tu foto, me enamoré al instante de ver a una mujer tan linda como tú, me llene de alegría, como ver un angel del mismisimo cielo.]'
   },
   {
     id: 2,
@@ -45,7 +45,7 @@ window.RECUERDOS_DATA = [
     etiqueta: 'Mes 2',
     fecha: 'Mes 2 · [Escribe la fecha aquí]',
     titulo: '[Risas, café y pláticas eternas]',
-    imagen: '../img/recuerdo-2.svg',
+    imagen: '../img/lesli-2.jpeg',
     alt: 'Recuerdo 2 con Lesli',
     textoCorto:
       '[Cuenta brevemente dónde estaban o qué hacían ese día especial juntos.]',
@@ -58,7 +58,7 @@ window.RECUERDOS_DATA = [
     etiqueta: 'Mes 3',
     fecha: 'Mes 3 · [Escribe la fecha aquí]',
     titulo: '[Un atardecer inolvidable contigo]',
-    imagen: '../img/recuerdo-3.svg',
+    imagen: '../img/lesli-3.jpeg',
     alt: 'Recuerdo 3 con Lesli',
     textoCorto:
       '[Describe en una o dos líneas por qué esta foto es de tus favoritas.]',
@@ -71,7 +71,7 @@ window.RECUERDOS_DATA = [
     etiqueta: 'Mes 4',
     fecha: 'Mes 4 · [Escribe la fecha aquí]',
     titulo: '[Pequeños detalles que lo son todo]',
-    imagen: '../img/recuerdo-4.svg',
+    imagen: '../img/lesli-4.jpeg',
     alt: 'Recuerdo 4 con Lesli',
     textoCorto:
       '[Resume en pocas palabras esta anécdota bonita de su cuarto mes.]',
@@ -84,7 +84,7 @@ window.RECUERDOS_DATA = [
     etiqueta: 'Mes 5',
     fecha: 'Mes 5 · [Escribe la fecha aquí]',
     titulo: '[Nuestro momento favorito]',
-    imagen: '../img/recuerdo-5.svg',
+    imagen: '../img/lesli-5.jpeg',
     alt: 'Recuerdo 5 con Lesli',
     textoCorto:
       '[Agrega una frase corta que introduzca esta foto especial del mes 5.]',
@@ -97,7 +97,7 @@ window.RECUERDOS_DATA = [
     etiqueta: 'Mes 6',
     fecha: 'Mes 6 · ¡Felices 6 Meses!',
     titulo: '[Medio año amándote más cada día]',
-    imagen: '../img/recuerdo-6.svg',
+    imagen: '../img/lesli-6.jpeg',
     alt: 'Recuerdo 6 celebrando 6 meses con Lesli',
     textoCorto:
       '[Una foto especial para celebrar que hoy cumplen 6 meses maravillosos.]',
