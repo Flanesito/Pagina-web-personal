@@ -93,7 +93,7 @@ function initScrollReveal(prefersReducedMotion) {
         obs.unobserve(entry.target); // Una vez visible, deja de observarse (ahorra CPU)
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px 80px 0px' }
   );
 
   elements.forEach((el) => observer.observe(el));
@@ -166,7 +166,8 @@ function initAmbientPetals() {
   if (!layer) return;
 
   const colors = ['#F9CCD5', '#F4ACB7', '#D8E7D6', '#FDECE6', '#D7EEFC'];
-  const petalCount = 14;
+  // Menos partículas en celular/iPhone para priorizar 60fps suaves y batería
+  const petalCount = window.innerWidth < 768 ? 6 : 10;
 
   for (let i = 0; i < petalCount; i += 1) {
     const petal = document.createElement('span');

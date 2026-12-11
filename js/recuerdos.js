@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     img.src = memory.imagen;
     img.alt = memory.alt || memory.titulo;
     img.loading = 'lazy';
+    img.decoding = 'async';
     media.appendChild(img);
 
     const badge = document.createElement('span');

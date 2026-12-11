@@ -30,17 +30,18 @@ body.is-leaving {
   transition: opacity 260ms ease, transform 260ms ease;
 }
 
-/* 2. Aparición progresiva al hacer scroll (controlada por IntersectionObserver) */
+/* 2. Aparición progresiva al hacer scroll (controlada por IntersectionObserver)
+   Usamos translate3d para aceleración GPU y liberamos will-change al terminar
+   para no saturar la memoria gráfica en iPhone / Safari. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth);
-  will-change: opacity, transform;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Retardos escalonados (stagger) para grupos de tarjetas */
@@ -185,20 +186,20 @@ body.is-leaving {
   animation: giftRevealPop 0.85s var(--ease-bounce) both;
 }
 
-/* 8. Partículas flotantes de ambiente (pétalos/chispas de atardecer) */
+/* 8. Partículas flotantes de ambiente (pétalos/chispas de atardecer en GPU) */
 @keyframes petalDrift {
   0% {
-    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
   12% {
-    opacity: 0.65;
-  }
-  88% {
     opacity: 0.55;
   }
+  88% {
+    opacity: 0.45;
+  }
   100% {
-    transform: translateY(108vh) translateX(48px) rotate(240deg);
+    transform: translate3d(42px, 108vh, 0) rotate(220deg);
     opacity: 0;
   }
 }
