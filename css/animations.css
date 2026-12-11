@@ -50,13 +50,13 @@ body.is-leaving {
 .reveal-delay-4 { transition-delay: 320ms; }
 
 /* 3. Animación protagonista del título del Index
-   NOTA TÉCNICA (Por qué se aplica el degradado directo a cada <span>):
-   En Chrome/Edge/Safari, si un elemento padre tiene `background-clip: text`
-   y `color: transparent`, los hijos `inline-block` con `transform`/animación
-   crean su propia capa en GPU y NO heredan el recorte de fondo del padre,
-   quedando invisibles salvo al seleccionarlos. Aplicando el degradado y
-   `-webkit-background-clip: text` directamente sobre `.hero-animated-line`
-   (con color de respaldo seguro) el texto siempre se ve nítido y animado. */
+   NOTA TÉCNICA (Compatibilidad 100% Cross-Browser sin texto transparente):
+   Evitamos `background-clip: text` + `color: transparent` porque en navegadores
+   como Opera GX, Chromium o Firefox (especialmente al combinarlo con `transform`
+   o `filter: drop-shadow`) puede volver invisible el texto. En su lugar animamos directamente `color` entre
+   tonos sólidos de nuestra paleta atardecer: café cocoa -> rosa atardecer ->
+   cocoa rosado. Así el título SIEMPRE es 100% visible y legible en cualquier
+   navegador o celular. */
 @keyframes heroWordIn {
   0% {
     opacity: 0;
@@ -70,8 +70,7 @@ body.is-leaving {
 
 .hero-animated-line {
   display: inline-block;
-  /* Pequeño margen interno para que las colas cursivas nunca se recorten */
-  padding: 0.06em 0.1em;
+  padding: 0.04em 0.08em;
   animation: heroWordIn 0.9s var(--ease-smooth) both;
 }
 
@@ -83,43 +82,36 @@ body.is-leaving {
   animation-delay: 0.44s;
 }
 
-/* Brillo sutil tipo atardecer recorriendo el texto destacado */
-@keyframes sunsetShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Transición cálida de color tipo atardecer (100% opaca, nunca transparente) */
+@keyframes sunsetColorGlow {
+  0%, 100% {
+    color: #5c433b;
+  }
+  40% {
+    color: #b85b70;
+  }
+  72% {
+    color: #8f5362;
+  }
 }
 
 .text-sunset-shimmer {
-  /* Color café espresso de respaldo si el navegador no soporta background-clip: text */
-  color: var(--color-coffee-600);
+  color: #5c433b;
 }
 
 .text-sunset-shimmer .hero-animated-line {
-  background-image: linear-gradient(
-    115deg,
-    #5c433b 0%,
-    #b85b70 28%,
-    #d97a8f 50%,
-    #6d8d69 74%,
-    #5c433b 100%
-  );
-  background-size: 240% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #5c433b;
   animation:
     heroWordIn 0.9s var(--ease-smooth) both,
-    sunsetShimmer 8s ease-in-out infinite;
+    sunsetColorGlow 7s ease-in-out infinite;
 }
 
 .text-sunset-shimmer .hero-animated-line:nth-of-type(2) {
-  animation-delay: 0.22s, 0s;
+  animation-delay: 0.22s, 0.4s;
 }
 
 .text-sunset-shimmer .hero-animated-line:nth-of-type(3) {
-  animation-delay: 0.44s, 0s;
+  animation-delay: 0.44s, 0.8s;
 }
 
 /* 4. Flotación delicada para elementos decorativos y el huevito sorpresa */
