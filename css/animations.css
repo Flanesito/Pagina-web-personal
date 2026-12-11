@@ -49,30 +49,37 @@ body.is-leaving {
 .reveal-delay-3 { transition-delay: 240ms; }
 .reveal-delay-4 { transition-delay: 320ms; }
 
-/* 3. Animación protagonista del título del Index */
+/* 3. Animación protagonista del título del Index
+   NOTA TÉCNICA (Por qué se aplica el degradado directo a cada <span>):
+   En Chrome/Edge/Safari, si un elemento padre tiene `background-clip: text`
+   y `color: transparent`, los hijos `inline-block` con `transform`/animación
+   crean su propia capa en GPU y NO heredan el recorte de fondo del padre,
+   quedando invisibles salvo al seleccionarlos. Aplicando el degradado y
+   `-webkit-background-clip: text` directamente sobre `.hero-animated-line`
+   (con color de respaldo seguro) el texto siempre se ve nítido y animado. */
 @keyframes heroWordIn {
   0% {
     opacity: 0;
-    transform: translateY(26px) scale(0.96);
-    filter: blur(6px);
+    transform: translateY(24px) scale(0.97);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 
 .hero-animated-line {
   display: inline-block;
+  /* Pequeño margen interno para que las colas cursivas nunca se recorten */
+  padding: 0.06em 0.1em;
   animation: heroWordIn 0.9s var(--ease-smooth) both;
 }
 
-.hero-animated-line:nth-child(2) {
+.hero-animated-line:nth-of-type(2) {
   animation-delay: 0.22s;
 }
 
-.hero-animated-line:nth-child(3) {
+.hero-animated-line:nth-of-type(3) {
   animation-delay: 0.44s;
 }
 
@@ -84,19 +91,35 @@ body.is-leaving {
 }
 
 .text-sunset-shimmer {
-  background: linear-gradient(
+  /* Color café espresso de respaldo si el navegador no soporta background-clip: text */
+  color: var(--color-coffee-600);
+}
+
+.text-sunset-shimmer .hero-animated-line {
+  background-image: linear-gradient(
     115deg,
     #5c433b 0%,
-    #c7687c 28%,
-    #e58fa0 50%,
-    #7f9d7b 74%,
+    #b85b70 28%,
+    #d97a8f 50%,
+    #6d8d69 74%,
     #5c433b 100%
   );
   background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sunsetShimmer 8s ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+  animation:
+    heroWordIn 0.9s var(--ease-smooth) both,
+    sunsetShimmer 8s ease-in-out infinite;
+}
+
+.text-sunset-shimmer .hero-animated-line:nth-of-type(2) {
+  animation-delay: 0.22s, 0s;
+}
+
+.text-sunset-shimmer .hero-animated-line:nth-of-type(3) {
+  animation-delay: 0.44s, 0s;
 }
 
 /* 4. Flotación delicada para elementos decorativos y el huevito sorpresa */

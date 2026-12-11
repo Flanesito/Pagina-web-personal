@@ -80,7 +80,8 @@
   line-height: 1.16;
   max-width: 900px;
   margin: 0 auto 1.35rem;
-  text-shadow: 0 4px 24px rgba(229, 143, 160, 0.18);
+  /* Usamos drop-shadow en lugar de text-shadow para no manchar el texto con degradado */
+  filter: drop-shadow(0 4px 14px rgba(229, 143, 160, 0.22));
 }
 
 .hero-personal-note {

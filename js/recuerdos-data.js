@@ -103,5 +103,32 @@ window.RECUERDOS_DATA = [
       '[Una foto especial para celebrar que hoy cumplen 6 meses maravillosos.]',
     textoSentimiento:
       '[Escribe aquí lo que sientes hoy al mirar atrás todo lo vivido en estos 6 meses junto a Lesli.]'
+  },
+  {
+    id: 7,
+    categoria: 'Meses 5-6',
+    etiqueta: 'Mes 6',
+    fecha: 'Mes 6 · ¡Felices 6 Meses Amor de Mi Vida!',
+    titulo: 'Medio año amándo cada vez más a mi anegelito hermoso',
+    imagen: '../img/lesli-7.jpeg',
+    alt: 'Recuerdo 6 celebrando 6 meses con Lesli',
+    textoCorto:
+      'Recuerdas ese día que te pedí que fueras mi novia y me dijiste que sí, ese día fue el mejor de mi vida y lo recordaré por siempre y pa siempe mi amor.',
+    textoSentimiento:
+      'Recuerdas cuando te dije que tomaras esa foto de tus dedos haciendo un corazón y no sabías para que era y te dije que será una sorpresa JIJIJI'
+  },
+  {
+    id: 8,
+    categoria: 'Meses 5-6',
+    etiqueta: 'Mes 6',
+    fecha: 'Mes 6 · ¡Felices 6 Meses y Los Que Faltan Mi Ponejita Preciosa!',
+    titulo: 'Todos los días adorando a mi ponejita preciosa, hermosa y tierna',
+    imagen: '../img/lesli-8.jpeg',
+    alt: 'Recuerdo 6 celebrando 6 meses con Lesli',
+    textoCorto:
+      'Una ponejita bien linda que se robó mi corazón y que me hace sentir el hombre más feliz del mundo, te amo con toda el alma.',
+    textoSentimiento:
+      'Todavía recuerdo cuando me enviaste ese sticker de un ponejito y de lo mucho que te gustan los ponejitos bien lindos como tú mi amor.'
   }
+  
 ];
