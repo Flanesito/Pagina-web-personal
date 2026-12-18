@@ -30,79 +30,79 @@ window.RECUERDOS_DATA = [
     id: 1,
     categoria: 'Meses 1-2',
     etiqueta: 'Mes 1',
-    fecha: 'Mes 1 · [24 de Junio]',
-    titulo: '[La primera vez que te vi y me enamoré]',
+    fecha: 'Mes 1 · 24 de Junio',
+    titulo: 'La primera vez que te vi y me enamoré',
     imagen: '../img/lesli-1.jpeg',
     alt: 'Recuerdo 1 con Lesli',
     textoCorto:
-      '[En el momento que te vi, me di cuenta de que tú eras una mujer muy linda y llena de amor.]',
+      'En el momento que te vi, me di cuenta de que tú eras una mujer muy linda y llena de amor.',
     textoSentimiento:
-      '[Para ser honesto contigo, en el preciso momento que vi tu foto, me enamoré al instante de ver a una mujer tan linda como tú, me llene de alegría, como ver un angel del mismisimo cielo.]'
+      'Para ser honesto contigo, en el preciso momento que vi tu foto, me enamoré al instante de ver a una mujer tan linda como tú, me llene de alegría, como ver un angel del mismisimo cielo.'
   },
   {
     id: 2,
     categoria: 'Meses 1-2',
     etiqueta: 'Mes 2',
-    fecha: 'Mes 2 · [Escribe la fecha aquí]',
-    titulo: '[Risas, café y pláticas eternas]',
+    fecha: 'Mes 2 ',
+    titulo: 'Risas y pláticas eternas',
     imagen: '../img/lesli-2.jpeg',
     alt: 'Recuerdo 2 con Lesli',
     textoCorto:
-      '[Cuenta brevemente dónde estaban o qué hacían ese día especial juntos.]',
+      'El mejor regalo de cumpleaños fue tenerte a mi lado.',
     textoSentimiento:
-      '[Escribe lo que pasó por tu mente y tu corazón ese día al ver a Lesli sonreír. Al pasar el cursor se despliega este texto sobre la imagen completa.]'
+      'Solo tú sabes lo que me provocó esa carta esccrita con tu puño y letra, desde ese momento me di cuenta de que tú eres la mujer que quiero a mi lado para toda la eternidad.'
   },
   {
     id: 3,
     categoria: 'Meses 3-4',
     etiqueta: 'Mes 3',
-    fecha: 'Mes 3 · [Escribe la fecha aquí]',
-    titulo: '[Un atardecer inolvidable contigo]',
+    fecha: 'Mes 3 ',
+    titulo: 'Una mirada que lo cambio todo en mi vida',
     imagen: '../img/lesli-3.jpeg',
     alt: 'Recuerdo 3 con Lesli',
     textoCorto:
-      '[Describe en una o dos líneas por qué esta foto es de tus favoritas.]',
+      'Esta foto es de mis favoritaas, ya que no quiero que el fulgor de tus ojos se apague nunca.',
     textoSentimiento:
-      '[Cuéntale a Lesli qué sentiste exactamente en ese instante y por qué guardas ese recuerdo con tanto cariño en tu corazón.]'
+      'Porque me enamré de ellos desde el primer momento que los vi, son como un rayito de sol que ilumina mi vida.'
   },
   {
     id: 4,
     categoria: 'Meses 3-4',
     etiqueta: 'Mes 4',
-    fecha: 'Mes 4 · [Escribe la fecha aquí]',
-    titulo: '[Pequeños detalles que lo son todo]',
+    fecha: 'Mes 4',
+    titulo: 'Mi Chulisima Vaquerita hermosa y tierna',
     imagen: '../img/lesli-4.jpeg',
     alt: 'Recuerdo 4 con Lesli',
     textoCorto:
-      '[Resume en pocas palabras esta anécdota bonita de su cuarto mes.]',
+      'La vaquera más hermosa de toda la tierra y galaxia.',
     textoSentimiento:
-      '[Escribe aquí esa confesión tierna de lo que sentiste cuando vivieron este momento juntos.]'
+      'En el preciso momento que te vi con este tipo de ropa, me di cuenta que tu eres la mujer de mis sueños.'
   },
   {
     id: 5,
     categoria: 'Meses 5-6',
     etiqueta: 'Mes 5',
-    fecha: 'Mes 5 · [Escribe la fecha aquí]',
-    titulo: '[Nuestro momento favorito]',
+    fecha: 'Mes 5',
+    titulo: 'Nuestro momento favorito',
     imagen: '../img/lesli-5.jpeg',
     alt: 'Recuerdo 5 con Lesli',
     textoCorto:
-      '[Agrega una frase corta que introduzca esta foto especial del mes 5.]',
+      'La que mujer que atiende a mi corazón y me hace sentir el hombre más feliz del mundo.',
     textoSentimiento:
-      '[Describe cómo te hizo sentir Lesli ese día y qué te gustaría repetir mil veces con ella.]'
+      'Cada vez que hablabamos y te encontrabas atendiendo la tienda, sentia felicidad de que compartas un poco de tu tiempo conmigo y me hicieras sentir especial, gracias por eso mi amor.'
   },
   {
     id: 6,
     categoria: 'Meses 5-6',
     etiqueta: 'Mes 6',
     fecha: 'Mes 6 · ¡Felices 6 Meses!',
-    titulo: '[Medio año amándote más cada día]',
+    titulo: 'Medio año entregandote mi vida y mi corazón a ti, mi ponejita chula',
     imagen: '../img/lesli-6.jpeg',
     alt: 'Recuerdo 6 celebrando 6 meses con Lesli',
     textoCorto:
-      '[Una foto especial para celebrar que hoy cumplen 6 meses maravillosos.]',
+      'Una foto especial, ya que te encontrabas en una fiesta y...',
     textoSentimiento:
-      '[Escribe aquí lo que sientes hoy al mirar atrás todo lo vivido en estos 6 meses junto a Lesli.]'
+      'Me decias que no salías bien, pero para mi esa foto representa la belleza absoluta que tienes y lo hermosa que eres, me siento el hombre más afortunado del munto por tenerte a mi lado :3'
   },
   {
     id: 7,
